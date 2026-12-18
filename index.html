@@ -88,8 +88,8 @@ dl.meta dt{font-weight:600}dl.meta dd{margin:0;color:var(--muted)}
 .cols .frame{max-width:none}
 .frame iframe{display:block;width:100%;height:22rem;border:0;border-radius:.4rem}
 .frame iframe.short{height:14rem}.frame iframe.tall{height:28rem}
-.frame img{display:block;width:100%;max-height:26rem;object-fit:contain;margin:0 auto;border-radius:.4rem}
-.frame.missing img{display:none}
+.frame img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto;border-radius:.4rem}
+.frame.missing a,.frame.missing .cap{display:none}
 html[data-lang=es] .frame.missing::after{content:"Imagen no disponible: añade img/aluvial.png al repositorio."}
 html[data-lang=fr] .frame.missing::after{content:"Image indisponible : ajoutez img/aluvial.png au dépôt."}
 .frame.missing::after{display:block;padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.95rem}
@@ -122,7 +122,7 @@ html[data-lang=fr] .frame.missing::after{content:"Image indisponible : ajoutez i
 <section id="aluvial"><div class="wrap">
 <h2>2. <span class="l-es" lang="es">Relacionar programas y tipos de pensamiento</span><span class="l-fr" lang="fr">Relier logiciels et types de pensée</span></h2>
 <dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Qué programas sirven a más de un tipo de pensamiento?</span><span class="l-fr" lang="fr">Quels logiciels servent plusieurs types de pensée ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Los mismos de la visualización 1.</span><span class="l-fr" lang="fr">Les mêmes que la visualisation 1.</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">RAWGraphs, diagrama aluvial. Probé «Chart Variable» y «Customize» hasta que los vínculos se leyeran bien.</span><span class="l-fr" lang="fr">RAWGraphs, diagramme alluvial. Les options « Chart Variable » et « Customize » ont été explorées jusqu’à rendre les liens lisibles.</span></dd></dl>
-<div class="frame"><img src="img/aluvial.png" data-alt-es="Diagrama aluvial que conecta cada tipo de programa de matemáticas con los tipos de pensamiento" data-alt-fr="Diagramme alluvial reliant chaque type de logiciel de mathématiques aux types de pensée" alt="Diagrama aluvial" loading="lazy" onerror="this.closest('.frame').classList.add('missing')"></div>
+<div class="frame"><a href="img/aluvial.png" target="_blank" rel="noopener"><img src="img/aluvial.png" data-alt-es="Diagrama aluvial que conecta cada tipo de programa de matemáticas con los tipos de pensamiento" data-alt-fr="Diagramme alluvial reliant chaque type de logiciel de mathématiques aux types de pensée" alt="Diagrama aluvial" loading="lazy" onerror="this.closest('.frame').classList.add('missing')"></a><p class="cap"><span class="l-es" lang="es">Clic en la imagen para verla a tamaño completo.</span><span class="l-fr" lang="fr">Cliquez sur l’image pour l’agrandir.</span></p></div>
 <p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">Frente al gráfico circular, el aluvial hace explícita la relación: muestra las coincidencias y los programas propios de cada tipo de pensamiento.</span><span class="l-fr" lang="fr">Par rapport au camembert, le diagramme rend la corrélation explicite : on voit les coïncidences et les logiciels propres à chaque type de pensée.</span></p></div></section>
 <section id="stories"><div class="wrap">
 <h2>3. <span class="l-es" lang="es">La interfaz como pista visual</span><span class="l-fr" lang="fr">L’interface comme indice visuel</span></h2>
