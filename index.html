@@ -1,157 +1,168 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Projet: Communauté Mathématique Récréative Numérique</title>
-    <style>
-h1 {
-    color:red
-} 
-        h2 {
-    color:green 
-} 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+<html lang="es" data-lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualización de datos · Visualisation de données · Néstor Briceño Estepa</title>
+<meta name="description" content="Cinco visualizaciones sobre software matemático con Wikidata, RAWGraphs, Storiiies y Voyant Tools. Cinq visualisations sur les logiciels de mathématiques. Université Paris 8.">
+<meta name="claude:search" content="Caso de estudio bilingüe (español y francés) de visualización de datos: cinco gráficos sobre cómo se reparte el software matemático por tipo de pensamiento, con Wikidata, SPARQL, RAWGraphs, Storiiies y Voyant Tools. Página del portafolio de Néstor Briceño Estepa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F9; --card:#FFFFFF; --ink:#16203A; --muted:#4B5673;
+  --line:#CBD3E3; --accent:#0B7A6B; --accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1424; --card:#161E33; --ink:#E8ECF7; --muted:#A3AECB;
+    --line:#2C3756; --accent:#3FC9B3; --accent-ink:#06201C;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.75rem;font-weight:700;margin-bottom:1.5rem}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1rem;max-width:42rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
 
-        #sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 200px;
-            height: 100%;
-            background-color: #20b2aa;
-            color: #fff;
-            padding-top: 20px;
-        }
+/* Hero */
+header.hero{padding:4rem 0 3.5rem}
+.hero-grid{display:flex;align-items:center;gap:2.5rem}
+.hero-grid .txt{flex:1}
+.avatar{width:11rem;height:11rem;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line);flex:none}
+.hero .lead{font-size:1.25rem;color:var(--muted);margin:1.25rem 0 2rem;max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
 
-        #content {
-            margin-left: 220px;
-            padding: 20px;
-        }
+/* Trayectoria */
+.path{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(4,1fr);position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:2px;background:var(--line)}
+.path li{position:relative;padding-top:2rem}
+.path li::before{content:"";position:absolute;top:0;left:0;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.path li.next::before{background:var(--accent)}
+.path p{font-size:.97rem;color:var(--muted);margin:.35rem 0 0}
+.when{font-size:.9rem;color:var(--accent);font-weight:600}
 
-        h2 {
-            margin-top: 20px;
-        }
+/* Proyectos y formación */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem}
+.card p{color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.15rem .6rem;border:1px solid var(--line);border-radius:2rem;color:var(--muted);margin-bottom:.75rem}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;margin-bottom:1rem}
+ul.plain{margin:0;padding-left:1.2rem}
+ul.plain li{margin-bottom:.4rem}
 
-        iframe {
-            width: 100%;
-            height: 500px;
-            border: none;
-        }
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
-        .navigation-button {
-            position: fixed;
-            bottom: 10px;
-            right: 10px;
-            padding: 10px;
-            background-color: #20b2aa;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+@media (max-width:760px){
+  header.hero{padding:2.5rem 0 2.5rem}
+  .hero-grid{flex-direction:column-reverse;align-items:flex-start;gap:1.5rem}
+  .avatar{width:8rem;height:8rem}
+  .path{grid-template-columns:1fr;gap:1.75rem;padding-left:2rem}
+  .path::before{left:.5rem;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .path li{padding-top:0}
+  .path li::before{left:-2rem;top:.3rem}
+}
 
-        #presentation-button {
-            padding: 10px;
-            background-color: #20b2aa;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
+html[data-lang=es] .l-fr,html[data-lang=fr] .l-es{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.back{font-weight:600;text-decoration:none}
+.lang{display:flex;gap:.4rem}
+.lang button{font:inherit;font-weight:600;padding:.3rem .8rem;border-radius:.5rem;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.lang button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lead{font-size:1.2rem;color:var(--muted);margin:1rem 0 0;max-width:42rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.chips li{font-size:.9rem;font-weight:600;padding:.15rem .7rem;border:1px solid var(--line);border-radius:2rem;color:var(--muted)}
+dl.meta{display:grid;gap:.25rem 1.5rem;grid-template-columns:auto 1fr;margin:0 0 1.25rem;font-size:.97rem;max-width:44rem}
+dl.meta dt{font-weight:600}dl.meta dd{margin:0;color:var(--muted)}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.5rem}
+.frame iframe{display:block;width:100%;height:30rem;border:0;border-radius:.4rem}
+.frame iframe.short{height:18rem}.frame iframe.tall{height:36rem}
+.frame img{display:block;width:100%;height:auto;border-radius:.4rem}
+.cap{font-size:.9rem;color:var(--muted);margin:.5rem .25rem .25rem}
+.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.takeaway{margin-top:1.25rem;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem}
+.takeaway strong{font-family:var(--head)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="top">
+<a class="back" href="../#proyectos"><span class="l-es" lang="es">← Volver al portafolio</span><span class="l-fr" lang="fr">← Retour au portfolio</span></a>
+<div class="lang" role="group" aria-label="Idioma / Langue"><button type="button" data-set="es" aria-pressed="true">ES</button><button type="button" data-set="fr" aria-pressed="false">FR</button></div>
+</div>
+<h1 style="margin-top:1.5rem"><span class="l-es" lang="es">Visualización de datos: software matemático</span><span class="l-fr" lang="fr">Visualisation de données : logiciels de mathématiques</span></h1>
+<p class="lead"><span class="l-es" lang="es">¿Cómo se reparten los programas de matemáticas entre cálculo, álgebra, geometría y estadística? Cinco visualizaciones, cinco herramientas y una misma fuente: Wikidata.</span><span class="l-fr" lang="fr">Comment les logiciels de mathématiques se répartissent-ils entre calcul, algèbre, géométrie et statistique ? Cinq visualisations, cinq outils, une même source : Wikidata.</span></p>
+<ul class="chips"><li>Wikidata · SPARQL</li><li>Google Sheets</li><li>RAWGraphs</li><li>Storiiies</li><li>Voyant Tools</li><li>HTML · CSS</li></ul>
+</div></header>
+<main>
+<section id="resumen"><div class="wrap">
+<h2><span class="l-es" lang="es">Resumen del proyecto</span><span class="l-fr" lang="fr">Résumé du projet</span></h2>
+<p><span class="l-es" lang="es">Ejercicio del máster ACEHN (Université Paris 8, 2023–2024), llamado «Comunidad Matemática Recreativa Digital»: reunir visualizaciones para crear problemas matemáticos recreativos con una comunidad en línea.</span><span class="l-fr" lang="fr">Exercice du master ACEHN (Université Paris 8, 2023–2024), intitulé « Communauté Mathématique Récréative Numérique » : réunir des visualisations pour créer des problèmes mathématiques récréatifs avec une communauté en ligne.</span></p>
+<p><span class="l-es" lang="es">Partí de una consulta a Wikidata, la llevé a una hoja de cálculo y elegí para cada pregunta el tipo de gráfico que mejor la respondía. Es lo que hago hoy en cloud: <strong>sacar datos de una fuente, elegir cómo presentarlos y documentar el proceso para que otra persona lo repita.</strong></span><span class="l-fr" lang="fr">Je suis parti d’une requête Wikidata, je l’ai portée dans un tableur et j’ai choisi, pour chaque question, le type de graphique qui y répondait le mieux. C’est ce que je fais aujourd’hui en cloud : <strong>extraire des données d’une source, choisir comment les présenter et documenter la démarche pour qu’une autre personne la reproduise.</strong></span></p>
+</div></section>
+<section id="circular"><div class="wrap">
+<h2>1. <span class="l-es" lang="es">Reparto por tipo de pensamiento matemático</span><span class="l-fr" lang="fr">Répartition par type de pensée mathématique</span></h2>
+<dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Qué tipo de pensamiento concentra más programas?</span><span class="l-fr" lang="fr">Quel type de pensée compte le plus de logiciels ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Wikidata, filtrado por «software de geometría», «de cálculo», «de estadística» y «algebraico», con la propiedad «uso».</span><span class="l-fr" lang="fr">Wikidata, filtré sur « logiciel de géométrie », « de calcul », « de statistique » et « algébrique », avec la propriété « usage ».</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">Gráfico circular en Google Sheets</span><span class="l-fr" lang="fr">Graphique circulaire dans Google Sheets</span></dd></dl>
+<div class="frame"><iframe data-title-es="Gráfico circular: programas por tipo de pensamiento matemático" data-title-fr="Graphique circulaire : logiciels par type de pensée mathématique" title="Gráfico circular: programas por tipo de pensamiento matemático" loading="lazy"  src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSTPGQHljJ7n446f7CZUU18gsQb4RpKq1OTlyCE7OeVaWfZh9gHN2PqBb5RFSXymFaj-1HJhukaDcuC/pubchart?oid=1867283074&amp;format=interactive"></iframe></div>
+<p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">El cálculo y la geometría son los dos ámbitos con más programas.</span><span class="l-fr" lang="fr">Le calcul et la géométrie sont les deux domaines qui comptent le plus de logiciels.</span></p></div></section>
+<section id="aluvial"><div class="wrap">
+<h2>2. <span class="l-es" lang="es">Relacionar programas y tipos de pensamiento</span><span class="l-fr" lang="fr">Relier logiciels et types de pensée</span></h2>
+<dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Qué programas sirven a más de un tipo de pensamiento?</span><span class="l-fr" lang="fr">Quels logiciels servent plusieurs types de pensée ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Los mismos de la visualización 1.</span><span class="l-fr" lang="fr">Les mêmes que la visualisation 1.</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">RAWGraphs, diagrama aluvial. Probé «Chart Variable» y «Customize» hasta que los vínculos se leyeran bien.</span><span class="l-fr" lang="fr">RAWGraphs, diagramme alluvial. Les options « Chart Variable » et « Customize » ont été explorées jusqu’à rendre les liens lisibles.</span></dd></dl>
+<div class="frame"><img src="https://i.imgur.com/lpjo7O6.png" data-alt-es="Diagrama aluvial que conecta cada tipo de programa de matemáticas con los tipos de pensamiento" data-alt-fr="Diagramme alluvial reliant chaque type de logiciel de mathématiques aux types de pensée" alt="Diagrama aluvial" loading="lazy"></div>
+<p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">Frente al gráfico circular, el aluvial hace explícita la relación: muestra las coincidencias y los programas propios de cada tipo de pensamiento.</span><span class="l-fr" lang="fr">Par rapport au camembert, le diagramme rend la corrélation explicite : on voit les coïncidences et les logiciels propres à chaque type de pensée.</span></p></div></section>
+<section id="stories"><div class="wrap">
+<h2>3. <span class="l-es" lang="es">La interfaz como pista visual</span><span class="l-fr" lang="fr">L’interface comme indice visuel</span></h2>
+<dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Se distinguen los programas de geometría por su aspecto?</span><span class="l-fr" lang="fr">Les logiciels de géométrie se distinguent-ils par leur apparence ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Imágenes de Google para «tipos de aplicaciones en geometría»: GeoGebra, Cabri y Cinderella, entre otros.</span><span class="l-fr" lang="fr">Images trouvées sur Google pour « types d’applications en géométrie » : GeoGebra, Cabri, Cinderella, entre autres.</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">Storiiies</span><span class="l-fr" lang="fr">Storiiies</span></dd></dl>
+<div class="frame"><iframe data-title-es="Atributos visuales del software matemático (Storiiies)" data-title-fr="Attributs visuels des logiciels de mathématiques (Storiiies)" title="Atributos visuales del software matemático (Storiiies)" loading="lazy"  src="https://storiiies.cogapp.com/viewer/4c5cz/Attributs-visuels-logiciel-mathmatiques?embed=true"></iframe></div>
+<p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">El color de la interfaz permite clasificar las pantallas: coloridas, neutras o vivas.</span><span class="l-fr" lang="fr">La couleur de l’interface permet de classer les écrans : colorés, neutres ou vifs.</span></p></div></section>
+<section id="grafo"><div class="wrap">
+<h2>4. <span class="l-es" lang="es">La red del software de geometría dinámica</span><span class="l-fr" lang="fr">Le réseau des logiciels de géométrie dynamique</span></h2>
+<dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Qué usos, lenguajes y sistemas operativos se vinculan a estos programas?</span><span class="l-fr" lang="fr">Quels usages, langages et systèmes d’exploitation sont liés à ces logiciels ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Consulta SPARQL a Wikidata (geometría dinámica, con uso, lenguaje de programación y sistema operativo).</span><span class="l-fr" lang="fr">Requête SPARQL sur Wikidata (géométrie dynamique, avec usage, langage de programmation et système d’exploitation).</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">Vista «Graph» de Wikidata Query Service</span><span class="l-fr" lang="fr">Vue « Graph » de Wikidata Query Service</span></dd></dl>
+<div class="frame"><iframe class=" tall"data-title-es="Grafo de Wikidata del software de geometría dinámica" data-title-fr="Graphe Wikidata des logiciels de géométrie dynamique" title="Grafo de Wikidata del software de geometría dinámica" loading="lazy" referrerpolicy="origin" sandbox="allow-scripts allow-same-origin allow-popups" src="https://query.wikidata.org/embed.html#%23defaultView%3AGraph%0ASELECT%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamiqueLabel%20%3Fusage%20%3FusageLabel%20%3Flangage_de_programmation%20%3Flangage_de_programmationLabel%20%3Fsyst%C3%A8me_d_exploitation%20%3Fsyst%C3%A8me_d_exploitationLabel%20WHERE%20%7B%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%22.%20%7D%0A%20%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP31%20wd%3AQ26726974.%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP366%20%3Fusage.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP277%20%3Flangage_de_programmation.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP306%20%3Fsyst%C3%A8me_d_exploitation.%20%7D%0A%7D%0A"></iframe></div>
+<p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">La relación «uso» conecta los programas con temas y contenidos matemáticos que podrían servir para plantear problemas.</span><span class="l-fr" lang="fr">La relation « usage » relie les logiciels à des sujets et contenus mathématiques qui pourraient servir à poser des problèmes.</span></p></div></section>
+<section id="texto"><div class="wrap">
+<h2>5. <span class="l-es" lang="es">Leer un cuento matemático con herramientas de análisis</span><span class="l-fr" lang="fr">Lire un conte mathématique avec des outils d’analyse</span></h2>
+<dl class="meta"><dt><span class="l-es" lang="es">Pregunta</span><span class="l-fr" lang="fr">Question</span></dt><dd><span class="l-es" lang="es">¿Qué palabras estructuran un problema contado?</span><span class="l-fr" lang="fr">Quels mots structurent un problème raconté ?</span></dd><dt><span class="l-es" lang="es">Datos</span><span class="l-fr" lang="fr">Données</span></dt><dd><span class="l-es" lang="es">Uno de los <a href="https://reverbereeducation.com/contes-mathematiques/conte-1/" target="_blank" rel="noopener">Petits contes mathématiques</a>.</span><span class="l-fr" lang="fr">Un des <a href="https://reverbereeducation.com/contes-mathematiques/conte-1/" target="_blank" rel="noopener">Petits contes mathématiques</a>.</span></dd><dt><span class="l-es" lang="es">Herramienta</span><span class="l-fr" lang="fr">Outil</span></dt><dd><span class="l-es" lang="es">Voyant Tools (lector, nube de palabras, tendencias) y Word Tree de Jason Davies</span><span class="l-fr" lang="fr">Voyant Tools (lecteur, nuage de mots, tendances) et Word Tree de Jason Davies</span></dd></dl>
+<div class="cols">
+<div class="frame"><iframe class=" short"data-title-es="Voyant: texto del cuento" data-title-fr="Voyant : texte du conte" title="Voyant: texto del cuento" loading="lazy"  src="https://voyant-tools.org/tool/Reader/?skipToDocId=224e9d43241c6b33d5dc202e310c9144&amp;corpus=af829f67f83c3aa3ef4b04e1c1f64bb1"></iframe><p class="cap"><span class="l-es" lang="es">El texto</span><span class="l-fr" lang="fr">Le texte</span></p></div>
+<div class="frame"><iframe class=" short"data-title-es="Voyant: nube de palabras" data-title-fr="Voyant : nuage de mots" title="Voyant: nube de palabras" loading="lazy"  src="https://voyant-tools.org/tool/Cirrus/?corpus=af829f67f83c3aa3ef4b04e1c1f64bb1"></iframe><p class="cap"><span class="l-es" lang="es">Nube de palabras</span><span class="l-fr" lang="fr">Nuage de mots</span></p></div>
+<div class="frame"><iframe class=" short"data-title-es="Voyant: frecuencia de palabras" data-title-fr="Voyant : fréquence des mots" title="Voyant: frecuencia de palabras" loading="lazy"  src="https://voyant-tools.org/tool/Trends/?query=jacob&amp;query=st%C3%A9phanie&amp;query=amis&amp;query=crayon&amp;query=philippe&amp;mode=document&amp;corpus=af829f67f83c3aa3ef4b04e1c1f64bb1"></iframe><p class="cap"><span class="l-es" lang="es">Frecuencia: Jacob, Stéphanie, amigos, lápiz, Philippe</span><span class="l-fr" lang="fr">Fréquence : Jacob, Stéphanie, amis, crayon, Philippe</span></p></div></div>
+<div class="frame" style="margin-top:1rem"><iframe class=" tall"data-title-es="Árbol de palabras alrededor de «crayon»" data-title-fr="Arbre de mots autour de « crayon »" title="Árbol de palabras alrededor de «crayon»" loading="lazy"  src="https://www.jasondavies.com/wordtree/?source=7dfc5409e9274e8476dddfdb43998a94&amp;prefix=crayon&amp;reverse=0&amp;phrase-line=1"></iframe><p class="cap"><span class="l-es" lang="es">Árbol de palabras alrededor de «crayon»</span><span class="l-fr" lang="fr">Arbre de mots autour de « crayon »</span></p></div>
+<p class="takeaway"><strong><span class="l-es" lang="es">Qué se ve.</span><span class="l-fr" lang="fr">À retenir.</span></strong> <span class="l-es" lang="es">Las palabras más frecuentes están directamente ligadas a los problemas que plantea el cuento.</span><span class="l-fr" lang="fr">Les mots les plus fréquents sont directement liés aux problèmes décrits dans le conte.</span></p></div></section>
 
-        #author {
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #333;
-        }
-
-        #sidebar ul {
-            list-style: none; 
-            padding: 0;
-            margin: 0;
-        }
-
-        #sidebar li {
-            margin-bottom: 10px;
-        }
-
-        .navigation-button, #presentation-button {
-            display: none; 
-        }
-    </style>
-</head>
-<body>
-    <div id="sidebar">
-        <button id="presentation-button" onclick="showPresentation()">Présentation du projet</button>
-        <ul>
-            <li><a href="#visualisation1">Visualisation type circulaire</a></li>
-            <li><a href="#visualisation2">Visualisation type correlations</a></li>
-            <li><a href="#visualisation3">Visualisation type stories</a></li>
-            <li><a href="#visualisation4">Visualisation type graphes</a></li>
-            <li><a href="#visualisation5">Visualisation type text</a></li>
-            
-        </ul>
-    </div>
-
-    <div id="content">
-        <h1> Communauté Mathématique Récréative Numérique </h1>
-        <p>Bienvenue au site du projet: L'intersection entre l'éducation des mathématiques récréatives à travers une communauté numérique.Cette plateforme réunit diverses visualisations pour la création de problèmes mathématiques récréatifs en utilisant différents logiciels, tout en dynamisant le processus grâce à l'intégration d'éléments dynamiques et d'animations numériques</p>
-
-        <h2 id="visualisation1">Visualisation type circulaire </h2>
-        <p>La première visualisation: Explore les différentes catégories d'applications développées dans chaque domaine de la pensée mathématique (système de calcul, système algébrique, logiciel de géométrie, statistique). On y observe comment le nombre d'applications entre le calcul et la géométrie partage le plus grand nombre de logiciels créés pour ces types de pensées. Les données utilisées dans ce graphique ont été obtenues à partir de Wikidata en filtrant les termes "logiciel de géométrie", "logiciel de calcul", "logiciel de statistique", et "logiciel algébrique", en affichant ensuite "l'usage" pour mettre en relation les utilisations de chaque logiciel avec leurs applications potentielles dans les différents types de pensée mathématique et à la fin en utilisant google sheets et le type de graphique type circulaire ou camembert.</p>
-        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSTPGQHljJ7n446f7CZUU18gsQb4RpKq1OTlyCE7OeVaWfZh9gHN2PqBb5RFSXymFaj-1HJhukaDcuC/pubchart?oid=1867283074&format=interactive"></iframe>
-       
-        <h2 id="visualisation2">Visualisation type correlation </h2>
-        <p>La deuxième visualisation: Explore les différentes catégories d'applications développées dans chaque domaine de la pensée mathématique (systèmes de calcul, systèmes algébriques, logiciels de géométrie, statistiques) à partir de la base de données précédente. Ce diagramme a été réalisé à l'aide de https://www.rawgraphs.io/ en utilisant l'option "Diagramme alluvial" et en permettant de faire correspondre les types de logiciels à chacun des types de pensée mathématique. Il est à noter qu'il a été exploré avec les options "Chart Variable" et "Customize" jusqu'à l'obtention du graphique. Le plus précieux a été de trouver un moyen de visualiser les informations ci-dessus, mais en rendant la corrélation explicite, en montrant les coïncidences et les programmes spécifiques pour chaque type de pensée.</p>
-        <a><img src="https://i.imgur.com/lpjo7O6.png" /></a>
-        
-        <h2 id="visualisation3">Visualisation type stories</h2>
-        <p>La troisième visualisation: Explore les différents types d'images trouvées sur Google autour des "types d'applications en géométrie", les principales trouvées étaient Geogebra, Cabri, Cinderela entre autres. Ici, la couleur de l'interface de chaque application nous donne la possibilité de classer entre les types des écrans selon la variation entre ceux qui utilisent la couleur et les plus neutres ou vibrants. </p>
-        <iframe src="https://storiiies.cogapp.com/viewer/4c5cz/Attributs-visuels-logiciel-mathmatiques?embed=true" title="Attributs visuels logiciel mathématiques"></iframe>
-
-        <h2 id="visualisation4">Visualisation type graphes</h2>
-        <p>La quatrième visualisation: Ici, l'une des propres visualisations de Wikidata est utilisée. Lors de la première recherche autour des "logiciels de géométrie", une relation intéressante a été trouvée avec l'utilisation (usage) de sujets ou de contenus mathématiques qui pourraient être utilisés pour résoudre des problèmes. </p>
-        <iframe src="https://query.wikidata.org/embed.html#%23defaultView%3AGraph%0ASELECT%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamiqueLabel%20%3Fusage%20%3FusageLabel%20%3Flangage_de_programmation%20%3Flangage_de_programmationLabel%20%3Fsyst%C3%A8me_d_exploitation%20%3Fsyst%C3%A8me_d_exploitationLabel%20WHERE%20%7B%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%22.%20%7D%0A%20%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP31%20wd%3AQ26726974.%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP366%20%3Fusage.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP277%20%3Flangage_de_programmation.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Flogiciel_de_g%C3%A9om%C3%A9trie_dynamique%20wdt%3AP306%20%3Fsyst%C3%A8me_d_exploitation.%20%7D%0A%7D%0A" referrerpolicy="origin" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-   
-        <h2 id="visualisation5">Visualisation type text</h2>
-        <p>La cinquième visualisation: À l'aide d'une des histoires mathématiques trouvées en ligne <a href="https://reverbereeducation.com/contes-mathematiques/conte-1/" target="_blank">Petits contes mathématiques</a>, on observe la visualisation du texte et la possibilité d'analyser ses mots clés, en explorant également ceux qui sont plus fréquents et qui peuvent être directement liés aux problèmes qui y sont décrits. </p>
-        <p>Text(histoire mathématique)</p>
-        <iframe style='width: 452px; height: 285px;' src='https://voyant-tools.org/tool/Reader/?skipToDocId=224e9d43241c6b33d5dc202e310c9144&corpus=af829f67f83c3aa3ef4b04e1c1f64bb1'></iframe>
-        <p>Mots nuage</p>
-        <iframe style='width: 452px; height: 285px;' src='https://voyant-tools.org/tool/Cirrus/?corpus=af829f67f83c3aa3ef4b04e1c1f64bb1'></iframe>
-        <p>Analyse des Mots</p>
-        <iframe style='width: 452px; height: 285px;' src='https://voyant-tools.org/tool/Trends/?query=jacob&query=st%C3%A9phanie&query=amis&query=crayon&query=philippe&mode=document&corpus=af829f67f83c3aa3ef4b04e1c1f64bb1'></iframe>
-        <p>Analyse avec un arbre des mots</p>
-        <iframe width="800" height="1000" src="https://www.jasondavies.com/wordtree/?source=7dfc5409e9274e8476dddfdb43998a94&prefix=crayon&reverse=0&phrase-line=1"></iframe>
-        
-        
-    </div>
-
-    <script>
-          </script>
-
-    <script>
-        function showPresentation() {
-            ;
-        }
-    </script>
-
-    <div class="navigation-button" onclick="scrollToTop()">Retour au menu</div>
-    <div id="author">    Auteur: Néstor Briceño Estepa      </div>
-
-    <script>
-        
-        function scrollToTop() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-        }
-    </script>
-</body>
-</html>
+<section id="limites"><div class="wrap">
+<h2><span class="l-es" lang="es">Límites y siguientes pasos</span><span class="l-fr" lang="fr">Limites et suites</span></h2>
+<p><span class="l-es" lang="es">Wikidata es una base colaborativa: su cobertura depende de lo que hayan registrado sus colaboradores y un mismo programa puede estar en varias categorías. Los gráficos muestran una tendencia en esa base, no un censo.</span><span class="l-fr" lang="fr">Wikidata est une base collaborative : sa couverture dépend de ce que ses contributeurs ont renseigné, et un même logiciel peut relever de plusieurs catégories. Les graphiques montrent une tendance dans cette base, pas un recensement.</span></p>
+<p><span class="l-es" lang="es">Siguiente paso: publicar los datos y la consulta SPARQL en el repositorio para que cualquiera pueda reproducir los gráficos.</span><span class="l-fr" lang="fr">Suite : publier les données et la requête SPARQL dans le dépôt pour que chacun puisse reproduire les graphiques.</span></p>
+<div class="actions"><a class="btn primary" href="https://github.com/nestbric/Datavisualisation"><span class="l-es" lang="es">Ver repositorio</span><span class="l-fr" lang="fr">Voir le dépôt</span></a><a class="btn ghost" href="../#proyectos"><span class="l-es" lang="es">Volver al portafolio</span><span class="l-fr" lang="fr">Retour au portfolio</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Néstor Briceño Estepa · Valencia, España</div></footer>
+<script>
+(function(){
+var root=document.documentElement,btns=document.querySelectorAll('.lang button');
+function set(l,save){
+  root.setAttribute('data-lang',l);root.lang=l;
+  btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+  document.querySelectorAll('[data-title-'+l+']').forEach(function(e){e.title=e.getAttribute('data-title-'+l)});
+  document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});
+  document.title=l==='fr'?'Visualisation de données · Néstor Briceño Estepa':'Visualización de datos · Néstor Briceño Estepa';
+  if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+}
+var q=(location.search.match(/[?&]lang=(es|fr)/)||[])[1],s=null;
+try{s=localStorage.getItem('lang')}catch(e){}
+var start=q||s||((navigator.language||'').slice(0,2)==='fr'?'fr':'es');
+set(start,false);
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
+})();
+</script>
+</body></html>
